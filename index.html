@@ -5,188 +5,257 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — VeloCrown Studio</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #0E1014;
-      color: #EAECEF;
-      max-width: 860px;
-      margin: 30px auto;
-      padding: 16px;
-      line-height: 1.75;
+    :root {
+      --bg: #0b0d10;
+      --card: #13171d;
+      --border: rgba(212, 175, 55, 0.28);
+      --gold: #e5c158;
+      --gold-soft: rgba(229, 193, 88, 0.14);
+      --text: #eef1f5;
+      --muted: #a6b0bf;
     }
-    .lang-bar {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top, #171c24 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .topbar {
       display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+    .lang-switcher {
+      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .lang-btn {
-      background: #171A21;
-      color: #EAECEF;
-      border: 1px solid #2A2F3A;
-      padding: 8px 18px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 0.9rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
-    .lang-btn.active, .lang-btn:hover {
-      background: #D4AF37;
-      color: #0E1014;
-      border-color: #D4AF37;
+    .lang-btn:hover {
+      border-color: var(--gold);
+      color: var(--text);
     }
-    .card {
-      background: #171A21;
-      padding: 28px;
-      border-radius: 14px;
-      border: 1px solid #2A2F3A;
+    .lang-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
     }
-    h1, h2 { color: #D4AF37; margin-top: 24px; }
-    h1 { margin-top: 0; font-size: 26px; }
-    h2 { font-size: 19px; }
-    a { color: #D4AF37; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    ul { padding-inline-start: 22px; }
-    li { margin-bottom: 8px; }
+    h1 {
+      font-size: 1.75rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 26px;
+    }
+    h2 {
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    ul {
+      margin: 8px 0 14px 20px;
+      padding: 0;
+    }
+    html[dir="rtl"] ul {
+      margin: 8px 20px 14px 0;
+    }
+    li {
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    strong {
+      color: #ffffff;
+    }
+    a.email {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.email:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
     .lang-section { display: none; }
     .lang-section.active { display: block; }
   </style>
 </head>
 <body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">👑 VeloCrown Studio</div>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">Deutsch</button>
+      </div>
+    </div>
 
-  <div class="lang-bar">
-    <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">العربية</button>
-    <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
-    <button class="lang-btn" id="btn-de" onclick="setLang('de')">Deutsch</button>
-  </div>
+    <!-- ARABIC -->
+    <section id="lang-ar" class="lang-section">
+      <h1>سياسة الخصوصية — VeloCrown Studio</h1>
+      <div class="meta">تاريخ السريان: 3 ديسمبر 2026 &nbsp;|&nbsp; المطوّر: Motlak</div>
 
-  <!-- ARABIC -->
-  <div class="card lang-section" id="sec-ar" dir="rtl" lang="ar">
-    <h1>سياسة الخصوصية — VeloCrown Studio</h1>
-    <p><strong>تاريخ السريان:</strong> 29 نوفمبر 2026</p>
-    <p><strong>المطوّر:</strong> Motlak</p>
+      <h2>1. نظرة عامة</h2>
+      <p>صُمّم تطبيق <strong>VeloCrown Studio</strong> للعمل محلياً بدون إنترنت أولاً (Offline-First) مع التزام كامل بخصوصية المستخدم. نحن لا نجمع أو نبيع أو نؤجّر أو نشارك أي بيانات شخصية أو نصوص أو صور أو ملفات مع أي طرف ثالث أو خوادم خارجية.</p>
 
-    <h2>1. نظرة عامة</h2>
-    <p>صُمّم تطبيق VeloCrown Studio للعمل بدون إنترنت أولاً (Offline-First) مع التركيز الكامل على خصوصية المستخدم. نحن نحترم خصوصيتك ولا نجمع أو نبيع أو نؤجّر أو نشارك بياناتك الشخصية مع أي طرف ثالث.</p>
+      <h2>2. المعالجة المحلية والتخزين على الجهاز</h2>
+      <p>تعمل جميع أدوات التطبيق—بما في ذلك الترجمة الذكية (القلم الذكي، العدسة العائمة، ترجمة الشاشة، القارئ الصوتي المترجم، ومترجم ملفات PDF)، والمفكرة الملكية، ودرج الروابط، وإعدادات التخصيص—محلياً بنسبة 100% على جهازك فقط. يمكنك استعراض بياناتك أو نسخها احتياطياً أو حذفها بالكامل في أي وقت من داخل إعدادات التطبيق.</p>
 
-    <h2>2. البيانات والتخزين المحلي</h2>
-    <p>تُحفظ جميع تفضيلات التطبيق، وسجل المشاهدات، وقوائم التشغيل التي يضيفها المستخدم، ونماذج اللغات الأوفلاين، وسجل الأعطال التشخيصي (الصندوق الأسود) محلياً على جهازك فقط. يمكنك عرض هذه البيانات أو نسخها أو مشاركتها أو حذفها بالكامل في أي وقت من داخل إعدادات التطبيق.</p>
+      <h2>3. استخدام الأذونات (بشفافية كاملة)</h2>
+      <ul>
+        <li><strong>الظهور فوق التطبيقات الأخرى (الأدوات العائمة):</strong> يُستخدم حصرياً لعرض الأدوات العائمة التي يفعّلها المستخدم بنفسه (مثل القلم الذكي، الستارة الملكية الشاملة، تاج الصوت، تاج السطوع، ستارة الخصوصية، درع راحة العين، عدّاد سرعة الإنترنت، الرسام السريع، والقارئ الصوتي).</li>
+        <li><strong>خدمة إمكانية الوصول (Accessibility Service — اختياري):</strong> تُستخدم حصرياً عند تفعيل المستخدم لميزات القلم الذكي، ترجمة الشاشة، القارئ الصوتي، أو اختصارات الستارة الملكية (مثل قفل الشاشة أو لقطة الشاشة). لا يقوم التطبيق بتسجيل كلمات المرور أو جمع البيانات الحساسة أو إرسال أي محتوى من الشاشة إلى الإنترنت.</li>
+        <li><strong>الكاميرا (اختياري):</strong> تُستخدم فقط عندما يفتح المستخدم بنفسه «كاميرا الترجمة» أو «الماسح السريع للمستندات»، ولا تعمل أبداً في الخلفية.</li>
+        <li><strong>تعديل إعدادات النظام (Write Settings — اختياري):</strong> يُستخدم حصرياً لتمكين «تاج السطوع الملكي» من ضبط سطوع الشاشة ومزامنته مع النظام.</li>
+        <li><strong>الوصول للإشعارات / عدم الإزعاج (اختياري):</strong> يُستخدم محلياً فقط لتشغيل «إضاءة الحواف الملكية» عند وصول إشعار أو للتبديل السريع للوضع الصامت في «لوحة الاختصارات الصوتية»، دون تخزين أو مشاركة محتوى الإشعارات.</li>
+        <li><strong>حفظ الملفات الآمن (Storage Access Framework):</strong> لا يطلب التطبيق صلاحية الوصول الكامل لذاكرة الهاتف، بل يستخدم نظام اختيار المجلدات الرسمي في أندرويد لحفظ ملفات PDF والنسخ الاحتياطية في المجلد الذي يختاره المستخدم بنفسه فقط.</li>
+        <li><strong>الإنترنت:</strong> يُستخدم فقط عند تحميل حزم اللغات الأوفلاين (خزينة اللغات) التي يختارها المستخدم لتعمل لاحقاً بدون إنترنت.</li>
+      </ul>
 
-    <h2>3. التسريع السحابي الاختياري (مفتاح API خاص بالمستخدم)</h2>
-    <p>يعمل تطبيق VeloCrown Studio افتراضياً على معالجة الصوت والترجمة محلياً بنسبة 100% على جهازك بدون الحاجة للإنترنت. يمكن للمستخدم اختيارياً إدخال مفتاح API شخصي («مفتاح التسريع السحابي الذكي») لرفع سرعة ودقة الترجمة عند توفر الإنترنت. يُحفظ هذا المفتاح محلياً على جهازك فقط ولا يصل إلى المطوّر أبداً. وعند تفعيل هذا الخيار، تُرسل مقاطع الصوت أو النص مباشرة من جهازك إلى مزوّد الذكاء الاصطناعي الذي اخترته لغرض إرجاع الترجمة فقط، وتخضع لسياسة خصوصية ذلك المزوّد.</p>
+      <h2>4. خصوصية الأطفال</h2>
+      <p>لا يجمع تطبيق VeloCrown Studio أي معلومات شخصية من الأطفال دون سن 13 عاماً.</p>
 
-    <h2>4. استخدام الأذونات</h2>
-    <ul>
-      <li><strong>الظهور فوق التطبيقات الأخرى (Overlay):</strong> يُستخدم حصرياً لعرض أدوات التحكم العائمة وبطاقات الترجمة والستارة الملكية.</li>
-      <li><strong>خدمة إمكانية الوصول (Accessibility Service — اختياري):</strong> في حال فعّلها المستخدم لتنفيذ أوامر الستارة الملكية السريعة (مثل قفل الشاشة أو التقاط لقطة شاشة)، فإنها تُستخدم حصرياً لتنفيذ تلك الأوامر المطلوبة فقط، ولا يتم جمع أو قراءة أو إرسال أي محتوى شاشة أو ضغطات مفاتيح أو بيانات شخصية.</li>
-      <li><strong>الميكروفون والصوت:</strong> يُستخدم فقط عندما يبدأ المستخدم الترجمة الصوتية أو التفريغ الصوتي بنفسه.</li>
-      <li><strong>التخزين والوسائط:</strong> يُستخدم فقط لتشغيل ملفات الصوت والفيديو المحلية وتحميل قوائم التشغيل التي يختارها المستخدم.</li>
-      <li><strong>الإنترنت:</strong> يُستخدم فقط عندما يقوم المستخدم بتشغيل روابطه أو قوائمه الشبكية الخاصة، أو تحميل نماذج اللغات الأوفلاين، أو استخدام ميزة التسريع السحابي الاختيارية.</li>
-    </ul>
+      <h2>5. التواصل معنا</h2>
+      <p>إذا كان لديك أي استفسار حول سياسة الخصوصية هذه أو حقوقك في الخصوصية، يمكنك التواصل معنا مباشرة عبر البريد الإلكتروني: <a class="email" href="mailto:motlak93397@gmail.com">motlak93397@gmail.com</a></p>
+    </section>
 
-    <h2>5. إخلاء مسؤولية IPTV ومشغّل الوسائط</h2>
-    <p>تطبيق VeloCrown Studio هو مشغّل وسائط فقط. لا يوفّر التطبيق أو يستضيف أو يضمّن أي قنوات تلفزيونية أو قوائم بث أو محتوى محمي بحقوق النشر. يتحمّل المستخدم وحده مسؤولية إضافة وتشغيل محتواه القانوني الخاص.</p>
+    <!-- ENGLISH -->
+    <section id="lang-en" class="lang-section">
+      <h1>Privacy Policy — VeloCrown Studio</h1>
+      <div class="meta">Effective Date: December 3, 2026 &nbsp;|&nbsp; Developer: Motlak</div>
 
-    <h2>6. خصوصية الأطفال</h2>
-    <p>لا يجمع تطبيق VeloCrown Studio عن قصد أي معلومات شخصية من الأطفال دون سن 13 عاماً.</p>
+      <h2>1. Overview</h2>
+      <p><strong>VeloCrown Studio</strong> is designed with an Offline-First architecture and a strict commitment to user privacy. We do not collect, sell, rent, or share any personal data, text, images, or files with any third party or external servers.</p>
 
-    <h2>7. التواصل معنا</h2>
-    <p>إذا كان لديك أي استفسار حول سياسة الخصوصية هذه، يمكنك التواصل معنا عبر البريد الإلكتروني: <a href="mailto:jatem93397@gmail.com">jatem93397@gmail.com</a></p>
-  </div>
+      <h2>2. Local Processing & On-Device Storage</h2>
+      <p>All app tools—including Smart Translation (Smart Pen, Floating Lens, Full-Screen Translation, Floating TTS Reader, and PDF Translator), Royal Notes, Read-Later Box, and customization preferences—run 100% locally on your device. You can view, back up, or permanently delete your local data at any time from within the app settings.</p>
 
-  <!-- ENGLISH -->
-  <div class="card lang-section" id="sec-en" dir="ltr" lang="en">
-    <h1>Privacy Policy — VeloCrown Studio</h1>
-    <p><strong>Effective Date:</strong> November 29, 2026</p>
-    <p><strong>Developer:</strong> Motlak</p>
+      <h2>3. Permissions Usage (Full Transparency)</h2>
+      <ul>
+        <li><strong>Display Over Other Apps (Overlay):</strong> Used exclusively to display floating tools enabled by the user (such as Smart Pen, Royal Master Curtain, Volume Crown, Royal Brightness Crown, Privacy Shade, Eye Shield, Net Speed HUD, Screen Doodle, and TTS Reader).</li>
+        <li><strong>Accessibility Service (Optional):</strong> Used strictly when enabled by the user for Smart Pen, on-screen translation, TTS Reader, or Royal Master Curtain quick actions (such as screen lock or screenshot). The app never logs passwords, never collects sensitive data, and never transmits screen content over the internet.</li>
+        <li><strong>Camera (Optional):</strong> Used only when the user actively opens AR Camera Translation or the Pocket Document Scanner. It never runs in the background.</li>
+        <li><strong>Modify System Settings (Write Settings — Optional):</strong> Used exclusively to allow Royal Brightness Crown to adjust screen brightness and sync with the system slider.</li>
+        <li><strong>Notification Access / Do Not Disturb (Optional):</strong> Used locally only to trigger Royal Edge Lighting on incoming notifications or toggle Silent/DND mode in Quick Sound Profile, without storing or sharing notification content.</li>
+        <li><strong>Safe File Storage (Storage Access Framework):</strong> The app does not request broad full-storage access. It uses Android's official folder picker (SAF) to save PDF files and settings backups strictly inside the folder chosen by the user.</li>
+        <li><strong>Internet:</strong> Used only when downloading offline language packs selected by the user so translation works offline afterward.</li>
+      </ul>
 
-    <h2>1. Overview</h2>
-    <p>VeloCrown Studio is designed with an offline-first, privacy-focused architecture. We respect your privacy and do not collect, sell, rent, or share your personal data with third parties.</p>
+      <h2>4. Children's Privacy</h2>
+      <p>VeloCrown Studio does not knowingly collect any personal information from children under the age of 13.</p>
 
-    <h2>2. Local Data & Storage</h2>
-    <p>All app preferences, watch history, user-added playlists, offline language models, and diagnostic crash logs (In-App Crash Logger) are stored strictly locally on your device. You can view, copy, share, or delete these logs and history at any time from within the app settings.</p>
+      <h2>5. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or your privacy rights, please contact us directly at: <a class="email" href="mailto:motlak93397@gmail.com">motlak93397@gmail.com</a></p>
+    </section>
 
-    <h2>3. Optional Cloud Acceleration (User-Provided API Key)</h2>
-    <p>By default, VeloCrown Studio processes speech and translation 100% locally on your device without an internet connection. Users may optionally enter their own personal Cloud API Key ("Smart Cloud Acceleration") to enhance translation speed and accuracy when online. Your API key is stored locally on your device and is never sent to or accessed by the developer. When cloud acceleration is enabled and active, audio or text snippets are transmitted directly from your device to your chosen third-party AI provider solely to return the translation, subject to that provider's privacy policy.</p>
+    <!-- GERMAN -->
+    <section id="lang-de" class="lang-section">
+      <h1>Datenschutzerklärung — VeloCrown Studio</h1>
+      <div class="meta">Gültig ab: 3. Dezember 2026 &nbsp;|&nbsp; Entwickler: Motlak</div>
 
-    <h2>4. Permissions Usage</h2>
-    <ul>
-      <li><strong>Overlay (Display over other apps):</strong> Used solely to display floating controls, subtitle cards, and the Royal Pull-Rope interface.</li>
-      <li><strong>Accessibility Service (Optional):</strong> If enabled by the user for Royal Pull-Rope quick actions (such as locking the screen or taking a screenshot), it is used exclusively to perform those requested actions. No screen content, keystrokes, or personal data are collected or transmitted.</li>
-      <li><strong>Microphone & Audio:</strong> Used only when the user actively initiates voice translation or audio transcription.</li>
-      <li><strong>Storage & Media:</strong> Used only to play local audio/video files and load user-selected playlists.</li>
-      <li><strong>Internet:</strong> Used only when the user streams their own network URLs/playlists, downloads offline language models, or uses optional cloud acceleration.</li>
-    </ul>
+      <h2>1. Überblick</h2>
+      <p><strong>VeloCrown Studio</strong> wurde nach dem Offline-First-Prinzip mit höchstem Fokus auf Ihre Privatsphäre entwickelt. Wir erheben, verkaufen, vermieten oder teilen keinerlei personenbezogene Daten, Texte, Bilder oder Dateien mit Dritten oder externen Servern.</p>
 
-    <h2>5. IPTV / Media Player Disclaimer</h2>
-    <p>VeloCrown Studio is strictly a media player. The app does not provide, host, or include any TV channels, playlists, or copyrighted media content. Users are solely responsible for adding and streaming their own legally obtained content.</p>
+      <h2>2. Lokale Verarbeitung & Speicherung auf dem Gerät</h2>
+      <p>Alle Funktionen der App—einschließlich intelligenter Übersetzung (Smart Pen, Schwebende Linse, Bildschirmübersetzung, Sprachausgabe-Übersetzer und PDF-Übersetzer), Royal Notes, Leseliste und individueller Einstellungen—laufen zu 100 % lokal auf Ihrem Gerät. Sie können Ihre Daten jederzeit in den App-Einstellungen einsehen, sichern oder vollständig löschen.</p>
 
-    <h2>6. Children's Privacy</h2>
-    <p>VeloCrown Studio does not knowingly collect any personal information from children under the age of 13.</p>
+      <h2>3. Verwendung von Berechtigungen (Volle Transparenz)</h2>
+      <ul>
+        <li><strong>Über anderen Apps einblenden (Overlay):</strong> Wird ausschließlich verwendet, um vom Nutzer aktivierte schwebende Werkzeuge anzuzeigen (z. B. Smart Pen, Royal Master Curtain, Lautstärke-Krone, Helligkeits-Krone, Sichtschutz, Augenschutz, Netzgeschwindigkeitsanzeige, Bildschirm-Zeichenwerkzeug und Vorlese-Assistent).</li>
+        <li><strong>Bedienungshilfen (Accessibility Service — Optional):</strong> Wird ausschließlich genutzt, wenn der Nutzer Smart Pen, Bildschirmübersetzung, Vorlesefunktion oder Schnellaktionen des Royal Master Curtain (z. B. Bildschirm sperren oder Screenshot) aktiviert. Die App speichert keine Passwörter, sammelt keine sensiblen Daten und sendet keine Bildschirminhalte ins Internet.</li>
+        <li><strong>Kamera (Optional):</strong> Wird nur verwendet, wenn der Nutzer aktiv die Übersetzungskamera oder den Dokumentenscanner öffnet, und läuft niemals im Hintergrund.</li>
+        <li><strong>Systemeinstellungen ändern (Write Settings — Optional):</strong> Wird ausschließlich verwendet, damit die Helligkeits-Krone die Bildschirmhelligkeit anpassen und mit dem System synchronisieren kann.</li>
+        <li><strong>Benachrichtigungszugriff / Bitte nicht stören (Optional):</strong> Wird nur lokal genutzt, um die Kantenbeleuchtung bei Benachrichtigungen auszulösen oder den Lautlos-Modus schnell umzuschalten—ohne Inhalte zu speichern oder zu teilen.</li>
+        <li><strong>Sicherer Dateizugriff (Storage Access Framework):</strong> Die App fordert keinen vollständigen Speicherzugriff an, sondern nutzt die offizielle Android-Ordnerauswahl (SAF), um PDF-Dateien und Backups nur im vom Nutzer gewählten Ordner zu speichern.</li>
+        <li><strong>Internet:</strong> Wird ausschließlich zum Herunterladen ausgewählter Offline-Sprachpakete verwendet, damit Übersetzungen anschließend ohne Internet funktionieren.</li>
+      </ul>
 
-    <h2>7. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:jatem93397@gmail.com">jatem93397@gmail.com</a></p>
-  </div>
+      <h2>4. Datenschutz von Kindern</h2>
+      <p>VeloCrown Studio erhebt wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren.</p>
 
-  <!-- GERMAN -->
-  <div class="card lang-section" id="sec-de" dir="ltr" lang="de">
-    <h1>Datenschutzerklärung — VeloCrown Studio</h1>
-    <p><strong>Gültig ab:</strong> 29. November 2026</p>
-    <p><strong>Entwickler:</strong> Motlak</p>
+      <h2>5. Kontakt</h2>
+      <p>Wenn Sie Fragen zu dieser Datenschutzerklärung haben, kontaktieren Sie uns bitte direkt per E-Mail unter: <a class="email" href="mailto:motlak93397@gmail.com">motlak93397@gmail.com</a></p>
+    </section>
 
-    <h2>1. Überblick</h2>
-    <p>VeloCrown Studio wurde nach dem Offline-First-Prinzip mit starkem Fokus auf Datenschutz entwickelt. Wir respektieren Ihre Privatsphäre und erheben, verkaufen, vermieten oder teilen keine personenbezogenen Daten mit Dritten.</p>
-
-    <h2>2. Lokale Daten & Speicherung</h2>
-    <p>Alle App-Einstellungen, der Wiedergabeverlauf, vom Nutzer hinzugefügte Wiedergabelisten, Offline-Sprachmodelle sowie lokale Fehlerprotokolle (In-App Crash Logger) werden ausschließlich lokal auf Ihrem Gerät gespeichert. Sie können diese Daten jederzeit in den App-Einstellungen einsehen, kopieren, teilen oder löschen.</p>
-
-    <h2>3. Optionale Cloud-Beschleunigung (Eigener API-Schlüssel)</h2>
-    <p>Standardmäßig verarbeitet VeloCrown Studio Sprache und Übersetzungen zu 100 % lokal auf Ihrem Gerät ohne Internetverbindung. Nutzer können optional ihren eigenen persönlichen API-Schlüssel („Smart Cloud Acceleration“) eingeben, um die Übersetzungsgeschwindigkeit und -genauigkeit bei bestehender Internetverbindung zu verbessern. Ihr API-Schlüssel wird ausschließlich lokal auf Ihrem Gerät gespeichert und niemals an den Entwickler gesendet. Wenn die Cloud-Beschleunigung aktiviert ist, werden Audio- oder Textausschnitte direkt von Ihrem Gerät an den von Ihnen gewählten KI-Anbieter gesendet, ausschließlich zur Rückgabe der Übersetzung und gemäß dessen Datenschutzrichtlinien.</p>
-
-    <h2>4. Verwendung von Berechtigungen</h2>
-    <ul>
-      <li><strong>Über anderen Apps einblenden (Overlay):</strong> Wird ausschließlich zur Anzeige schwebender Bedienelemente, Untertitelkarten und der Royal-Pull-Rope-Oberfläche verwendet.</li>
-      <li><strong>Bedienungshilfen (Accessibility Service — Optional):</strong> Falls vom Nutzer für Schnellaktionen (wie Bildschirm sperren oder Screenshot erstellen) aktiviert, wird dieser Dienst ausschließlich für diese Aktionen genutzt. Es werden keine Bildschirminhalte, Tastatureingaben oder persönlichen Daten erfasst oder übertragen.</li>
-      <li><strong>Mikrofon & Audio:</strong> Wird nur verwendet, wenn der Nutzer aktiv eine Sprachübersetzung oder Transkription startet.</li>
-      <li><strong>Speicher & Medien:</strong> Wird nur zum Abspielen lokaler Audio-/Videodateien und zum Laden ausgewählter Wiedergabelisten verwendet.</li>
-      <li><strong>Internet:</strong> Wird nur verwendet, wenn der Nutzer eigene Netzwerk-URLs/Playlists streamt, Offline-Sprachmodelle herunterlädt oder die optionale Cloud-Beschleunigung nutzt.</li>
-    </ul>
-
-    <h2>5. IPTV / Mediaplayer-Haftungsausschluss</h2>
-    <p>VeloCrown Studio ist ausschließlich ein Mediaplayer. Die App stellt keine TV-Kanäle, Playlists oder urheberrechtlich geschützten Medieninhalte bereit, hostet oder enthält diese nicht. Nutzer sind allein dafür verantwortlich, ihre eigenen rechtmäßig erworbenen Inhalte hinzuzufügen.</p>
-
-    <h2>6. Datenschutz für Kinder</h2>
-    <p>VeloCrown Studio erhebt wissentlich keine personenbezogenen Daten von Kindern unter 13 Jahren.</p>
-
-    <h2>7. Kontakt</h2>
-    <p>Bei Fragen zu dieser Datenschutzerklärung kontaktieren Sie uns bitte unter: <a href="mailto:jatem93397@gmail.com">jatem93397@gmail.com</a></p>
+    <div class="footer">© 2026 VeloCrown Studio — Motlak</div>
   </div>
 
   <script>
-    function setLang(lang) {
-      ['ar', 'en', 'de'].forEach(function(l) {
-        document.getElementById('sec-' + l).classList.remove('active');
-        document.getElementById('btn-' + l).classList.remove('active');
-      });
-      document.getElementById('sec-' + lang).classList.add('active');
-      document.getElementById('btn-' + lang).classList.add('active');
-      document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    const supported = ['ar', 'en', 'de'];
+
+    function detectLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+      if (supported.includes(urlLang)) return urlLang;
+
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().slice(0, 2);
+      if (supported.includes(browserLang)) return browserLang;
+
+      return 'en';
     }
 
-    (function initLang() {
-      var userLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-      if (userLang.startsWith('ar')) {
-        setLang('ar');
-      } else if (userLang.startsWith('de')) {
-        setLang('de');
-      } else {
-        setLang('en');
-      }
-    })();
+    function setLang(lang) {
+      if (!supported.includes(lang)) lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+    }
+
+    setLang(detectLanguage());
   </script>
 </body>
 </html>
